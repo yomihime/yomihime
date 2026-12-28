@@ -31,13 +31,23 @@
 
 ## 最近在做什么 / 最近やっていること
 
-- 在折腾几个 **AstrBot 插件**：[游戏连结](https://github.com/yomihime/astrbot_plugin_yomihime_game_link)、[Steam DLC](https://github.com/yomihime/astrbot_plugin_yomihime_game_link_steam_dlc) 和 [额度连结](https://github.com/yomihime/astrbot_plugin_yomihime_quota_link)，都还在早期开发，慢慢补功能和打磨体验～
-- 继续维护和二次开发 [Voice Changer](https://github.com/yomihime/voice-changer)，也在折腾独立的 [Voice Changer Client](https://github.com/yomihime/voice-changer-client) 和试验性的 **Tauri 2** 桌面入口。NPU 适配也想做，不过手里还没有硬件，等换上带 NPU 的 CPU 再说，先往后排一排～
-- [CharaPicker / 拾卡姬](https://github.com/yomihime/CharaPicker) 已经有发布版，接下来继续慢慢打磨
-- 把随手写的小工具收进 [yomihime-pouch](https://github.com/yomihime/yomihime-pouch)
-- 重度 FF14 玩家，没在写代码的时候大概率就在艾欧泽亚
+- 今年给大家准备的圣诞礼物是 [Voice Changer 1.0.0](https://github.com/yomihime/voice-changer/releases/tag/v1.0.0)，终于发出来啦～最近还在琢磨怎么让声音更自然，又能少占点显卡资源。
+- 把变声背后的原理写成了 36 篇可以边看边玩的笔记，放在 [RVC 声音实验室](https://yomihime.github.io/rvc-sound-lab/zh-CN.html)。戴上耳机，先听听两声「啊」有什么不一样吧～
+- 还在给 **AstrBot** 写插件。从查 FF14 的市场价，到决定今晚吃什么，能在聊天里解决的事情越来越多了 w
 
 ## 现在最想做好的项目 / いちばん育てたいもの
+
+### [Voice Changer](https://github.com/yomihime/voice-changer)
+
+打游戏、开播，或者只是和朋友挂着语音闲聊，都可以换个自己喜欢的声音。这是我在 VCClient 基础上独立开发和维护的 Windows 实时变声器，支持 **RVC v2** 和 **Beatrice V2**。可以一边听一边调，游戏吃显卡的话，还能把变声交给局域网里的另一台电脑～
+
+ゲーム中も、配信中も、友達とだらだら通話するときも、好きな声で。VCClient をベースに、個人で開発・保守している Windows 用リアルタイムボイスチェンジャーです。**RVC v2** と **Beatrice V2** に対応しています。自分の声を聴きながら調整できて、ゲームが重い日は同じ LAN の別の PC に変声を任せることもできます。
+
+现在用的是原生 C++ 客户端和自己写的 Hybrid 推理引擎。Intel NPU 也有了实验模式，不过还没在真机上跑过，等换上带 NPU 的 CPU 再接着折腾 w
+
+クライアントは C++ 製で、推論には自作の Hybrid エンジンを使っています。Intel NPU 向けの実験モードも作りましたが、実機での確認は NPU 搭載の CPU に買い替えてからのお楽しみです w
+
+[下载 / ダウンロード](https://github.com/yomihime/voice-changer/releases/latest) ・ [Client](https://github.com/yomihime/voice-changer-client) ・ [Hybrid](https://github.com/yomihime/voice-changer-hybrid) ・ [声音实验室 / RVC Sound Lab](https://yomihime.github.io/rvc-sound-lab/)
 
 ### [CharaPicker / 拾卡姬](https://github.com/yomihime/CharaPicker)
 
@@ -53,15 +63,17 @@
 
 ### AstrBot 插件 / AstrBot プラグイン
 
-最近也在给 **AstrBot** 写一些自己想用的插件。**都还处于早期开发**，功能和使用方式可能会继续调整，先一点点把它们做好～
+给 **AstrBot** 写了几个自己想用的插件。**都还在早期开发**，除了早柚插件加载器，其他几个已经可以装来玩啦～
 
-最近は **AstrBot** 向けに、自分でも使いたいプラグインをいくつか作っています。**どれもまだ開発初期**で、機能や使い方はこれから変わるかもしれません。少しずつ育てていきたいです。
+自分で使いたくて作った **AstrBot** のプラグインたちです。**どれもまだ開発初期**ですが、Sayu Loader 以外はもうインストールして遊べます！
 
 | Project | 正在折腾的方向 / 作っているもの |
 | --- | --- |
-| [游戏连结 / Game Link](https://github.com/yomihime/astrbot_plugin_yomihime_game_link) | 在聊天里查询 FF14 物品、市场、公开角色战绩和日历。<br />FFXIV のアイテム・マーケット・公開戦績・カレンダーをチャットで確認。 |
-| [游戏连结：Steam DLC](https://github.com/yomihime/astrbot_plugin_yomihime_game_link_steam_dlc) | 为游戏连结扩展 Steam、Dota 2、CS2、Deadlock 相关查询和游戏生涯拼图，目前在 Alpha 功能分支里开发。<br />Steam・Dota 2・CS2・Deadlock の情報検索やゲーム履歴のコラージュを追加する拡張。Alpha ブランチで開発中です。 |
-| [额度连结 / Quota Link](https://github.com/yomihime/astrbot_plugin_yomihime_quota_link) | 在聊天里查询多个 AI 服务账户的余额或用量。<br />複数の AI サービスの残高・使用量をチャットで確認。 |
+| [游戏连结 / Game Link](https://github.com/yomihime/astrbot_plugin_yomihime_game_link) | 查 FF14 物品、市场价和公开战绩，订阅每日活动日历。<br />FFXIV のアイテムや相場、公開ログを検索。毎日のイベント情報も受け取れます。 |
+| [游戏连结 · Steam DLC](https://github.com/yomihime/astrbot_plugin_yomihime_game_link_steam_dlc) | 查 Steam 游戏库、做游戏生涯拼图、订阅 Dota 2 比赛，也能查 CS2 和 Deadlock。<br />Steam ライブラリの検索やプレイ履歴のコラージュ作り、Dota 2 の試合通知、CS2・Deadlock の情報検索に。 |
+| [游戏连结 · Sayu Loader](https://github.com/yomihime/astrbot_plugin_yomihime_game_link_sayu_loader_dlc) | 正在试着让游戏连结加载部分早柚插件，还没发布。<br />GsCore 向けのプラグインの一部を Game Link で動かす実験中。まだリリース前です。 |
+| [额度连结 / Quota Link](https://github.com/yomihime/astrbot_plugin_yomihime_quota_link) | 查多个 AI 服务的余额和用量，快用完了就提醒我。<br />複数の AI サービスの残高や使用量を確認。残りが少なくなると通知してくれます。 |
+| [美食连结 / Food Link](https://github.com/yomihime/astrbot_plugin_yomihime_food_link) | 「今天吃什么？」按你的口味挑道菜，不会做还可以接着问菜谱。<br />「今日、何食べよう？」好みに合わせて一品選んでくれます。作り方もそのまま聞けます。 |
 
 ## 还会一点什么 / できること
 
